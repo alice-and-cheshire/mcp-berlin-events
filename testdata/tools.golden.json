@@ -1,0 +1,93 @@
+[
+  {
+    "annotations": {
+      "idempotentHint": false,
+      "readOnlyHint": true
+    },
+    "description": "Что происходит в Берлине: рождественские рынки, уличные праздники, выставки, концерты, детские и бесплатные события на сегодня, завтра, выходные или неделю. «Какие рождественские рынки в выходные?» → when=weekend, category=christmas; «куда сходить с детьми сегодня?» → category=kids. Назови три-пять пунктов: что, когда, где.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "description": "christmas (рождественские рынки), markets (рынки), festivals (уличные праздники), concerts, exhibitions, kids (детям), theater (театр и кино), lectures, walks (экскурсии), free (бесплатное). Пусто — всё вперемешку.",
+          "type": "string"
+        },
+        "limit": {
+          "description": "Сколько пунктов (по умолчанию 5, максимум 8).",
+          "type": "integer"
+        },
+        "query": {
+          "description": "Слово для поиска по названию, месту или району (Pankow, Charlottenburg, Gendarmenmarkt).",
+          "type": "string"
+        },
+        "when": {
+          "description": "today (по умолчанию), tomorrow, weekend (ближайшие суббота и воскресенье), week (семь дней), дата YYYY-MM-DD или промежуток YYYY-MM-DD..YYYY-MM-DD.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "name": "berlin_events",
+    "outputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "error": {
+          "type": "string"
+        },
+        "items": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "district": {
+                "type": "string"
+              },
+              "free": {
+                "type": "boolean"
+              },
+              "hours": {
+                "type": "string"
+              },
+              "kind": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "when": {
+                "type": "string"
+              },
+              "where": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "title",
+              "when"
+            ],
+            "type": "object"
+          },
+          "type": [
+            "null",
+            "array"
+          ]
+        },
+        "note": {
+          "type": "string"
+        },
+        "ok": {
+          "type": "boolean"
+        },
+        "period": {
+          "type": "string"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "ok"
+      ],
+      "type": "object"
+    }
+  }
+]
